@@ -18,6 +18,7 @@
 | `vl_open(data, size, *error)` | open a RAW file from memory |
 | `vl_probe(raw, *probe)` | sensor size, orientation, ISO, aperture, shutter, focal length, capture time, make, model, lens |
 | `vl_multipliers(raw, *rgb)` | as-shot white balance multipliers, green = 1 |
+| `vl_baseline_exposure(raw)` | the DNG BaselineExposure in EV, or -999 when the file records none |
 | `vl_decode(raw, half_size, *error)` | linear 16-bit RGB, Rec.2020 primaries, as-shot white balance, no auto brightness, no flip |
 | `vl_thumb(raw, *error)` | the embedded preview |
 | `vl_image_free`, `vl_close`, `vl_alloc`, `vl_free`, `vl_version` | memory and lifetime |
