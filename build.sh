@@ -18,8 +18,15 @@ echo "${LIBRAW_SHA256}  $work/libraw.tar.gz" | sha256sum -c -
 tar -xzf "$work/libraw.tar.gz" -C "$work"
 src="$work/LibRaw-${LIBRAW_VERSION}"
 
-# The GPL demosaic packs are not part of LibRaw's sources; nothing here enables them.
-mapfile -t sources < <(find "$src/src" -name '*.cpp' | sort)
+# The library's own object list (Makefile.dist LIB_OBJECTS), so aggregate *_ph.cpp files are not
+# compiled twice. The GPL demosaic packs are not part of LibRaw's sources; nothing enables them.
+mapfile -t objects < <(sed -n '/^LIB_OBJECTS=/,/^$/p' "$src/Makefile.dist" | grep -o 'object/[a-z0-9_]*\.o' | sed 's#object/##; s#\.o$##')
+sources=()
+for name in "${objects[@]}"; do
+  found="$(find "$src/src" -name "$name.cpp" | head -n 1)"
+  [ -n "$found" ] || { echo "missing source for $name" >&2; exit 1; }
+  sources+=("$found")
+done
 
 export SOURCE_DATE_EPOCH=0
 em++ -O3 -flto -std=c++17 \
