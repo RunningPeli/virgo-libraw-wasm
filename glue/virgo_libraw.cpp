@@ -65,6 +65,11 @@ EMSCRIPTEN_KEEPALIVE void vl_multipliers(LibRaw *raw, float *out) {
   out[2] = mul[2] / green;
 }
 
+// The DNG BaselineExposure in EV, or -999 when the file records none (non-DNG raws).
+EMSCRIPTEN_KEEPALIVE float vl_baseline_exposure(LibRaw *raw) {
+  return raw->imgdata.color.dng_levels.baseline_exposure;
+}
+
 // Linear 16-bit RGB in Rec.2020 primaries, as-shot white balance, no auto brightness, no flip.
 EMSCRIPTEN_KEEPALIVE libraw_processed_image_t *vl_decode(LibRaw *raw, int half_size, int *error) {
   libraw_output_params_t &p = raw->imgdata.params;

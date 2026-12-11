@@ -38,7 +38,7 @@ em++ -O3 -flto -std=c++17 \
   -sENVIRONMENT=web,worker,node \
   -sALLOW_MEMORY_GROWTH=1 -sMAXIMUM_MEMORY=2GB \
   -sFILESYSTEM=0 \
-  -sEXPORTED_FUNCTIONS=_vl_alloc,_vl_free,_vl_version,_vl_open,_vl_probe,_vl_multipliers,_vl_decode,_vl_thumb,_vl_image_free,_vl_close \
+  -sEXPORTED_FUNCTIONS=_vl_alloc,_vl_free,_vl_version,_vl_open,_vl_probe,_vl_multipliers,_vl_baseline_exposure,_vl_decode,_vl_thumb,_vl_image_free,_vl_close \
   -sEXPORTED_RUNTIME_METHODS=HEAPU8,HEAP32,HEAPF32,HEAPF64 \
   -o "$dist/virgo-libraw.mjs"
 
